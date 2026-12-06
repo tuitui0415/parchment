@@ -2,11 +2,23 @@
 
 Parchment 是一个原生桌面文字游戏编辑器。你可以在同一窗口编写对白、布置画面、设置声音和转场，再用 UI 模板复用排版，通过游戏流程连接分支，用 Godot 预览和试玩。
 
-[启动](#启动) · [做出第一个场景](#做出第一个场景) · [UI 模板和按钮](#ui-模板和按钮) · [游戏流程与试玩](#游戏流程与试玩) · [保存与导出](#保存与导出)
+[版本下载](#版本下载) · [做出第一个场景](#做出第一个场景) · [UI 模板和按钮](#ui-模板和按钮) · [游戏流程与试玩](#游戏流程与试玩) · [保存与导出](#保存与导出) · [开发指南](docs/DEVELOPMENT.md)
+
+## 版本下载
+
+每个版本的附件、校验值和对应源码标签都在 [GitHub Releases](https://github.com/tuitui0415/parchment/releases)。
+
+| 平台 | 获取方式 |
+| --- | --- |
+| Windows 10/11 x64 | [v0.8.0 便携版](https://github.com/tuitui0415/parchment/releases/tag/v0.8.0)。预览发布，已校验 Windows 二进制、依赖和压缩包，实机启动待验收 |
+| macOS 13+ / Apple Silicon | 使用已安装的 `parchment.app`，或按 [Mac 构建步骤](docs/DEVELOPMENT.md#构建-macos-应用)从源码打包 |
 
 ## 启动
 
-已安装桌面应用时，直接从「应用程序」打开 `parchment.app`。在首页选择「创建项目」或「打开项目」。进入编辑器后，可用 **文件 → 打开四面舞台示例** 体验独立的演示工程。
+- **Windows** 完整解压便携 ZIP，在解压目录双击 `parchment.exe`。Python、Qt 和 Godot 已随包提供。
+- **macOS** 从「应用程序」打开已安装的 `parchment.app`。
+
+在首页选择「创建项目」或「打开项目」。进入编辑器后，可用 **文件 → 打开四面舞台示例** 体验独立的演示工程。
 
 ### 从源码启动
 
@@ -60,6 +72,7 @@ python desktop/run_parchment.py --play --project "/你的作品/project.parchmen
 ## 保存与导出
 
 - **备份与搬移。** 保存后复制整个作品目录，其中包含 `project.parchment`、`assets/`、`scripts/`、`sources/` 和 `exports/`。首页的「恢复未保存草稿」可找回中断前的编辑。玩家存档和偏好在本机应用数据目录中。
+- **跨平台协作。** 将整个作品目录压缩后交给合作者。对方用对应平台的 Parchment 打开其中的 `project.parchment`，可以继续编辑或从游戏入口试玩。
 - **演出脚本。** 使用「文件 → 导出演出脚本 TXT」交接步骤和演出。「导出 Ren’Py 脚本」生成供兼容运行时调用的 `.rpy`，使用时需要相应的 Hermann Studio Ren’Py 运行时和工程素材。
 - **兼容性。** 分支 Flow、模板中的 Godot 脚本以及 Parchment 的菜单和阅读服务，在 Parchment 中试玩。导出遇到无法转换的分支或脚本时会提示。
 
@@ -76,11 +89,4 @@ python desktop/run_parchment.py --play --project "/你的作品/project.parchmen
 
 ## 构建与验证
 
-安装依赖并准备好 Godot 后，可以在 Apple Silicon Mac 上本机打包。下列命令将应用输出到 `builds/native/`。
-
-```sh
-python desktop/build_native_macos.py
-python -m unittest discover -s tests -v
-```
-
-原生界面和播放入口位于 [desktop/](desktop/)，模板、工程格式和 Flow 的共享实现位于 [game/hermann_studio/](game/hermann_studio/)。仓库可直接打开 [四面舞台示例](examples/parchment/project.json)，其中使用独立的占位图和随附的字体。运行时和字体的第三方说明见 [第三方声明](desktop/third_party/NOTICE.txt)。
+目录结构、预览和试玩的数据流、回归验证、Mac 与 Windows 打包，以及更新发布的步骤，都在 [开发指南](docs/DEVELOPMENT.md)。仓库附带 [四面舞台示例](examples/parchment/project.json) 和 [第三方声明](desktop/third_party/NOTICE.txt)。
