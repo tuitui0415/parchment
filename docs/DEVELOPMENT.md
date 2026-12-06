@@ -1,6 +1,6 @@
 # Parchment 开发指南
 
-[使用手册](../README.md) · [版本下载](https://github.com/tuitui0415/parchment/releases)
+[使用手册](../README.md) · [版本下载](https://github.com/tuitui0415/parchment/releases) · [Windows 与 Mac 协作](#windows-与-mac-协作)
 
 ## 本地启动
 
@@ -13,9 +13,85 @@ python -m pip install -r desktop/requirements.txt
 python desktop/run_parchment.py
 ```
 
-Windows 上可用 `py -3.12 -m venv .venv` 创建环境，再运行 `.venv\Scripts\python.exe -m pip install -r desktop/requirements.txt` 和 `.venv\Scripts\python.exe desktop/run_parchment.py`。验证 Godot 预览时，让源码目录下的 `engine/Godot.exe` 可用。
+Windows 的完整启动步骤见 [在 Windows 运行源码](#在-windows-运行源码)。
 
 进入编辑器后，从「文件 → 打开四面舞台示例」体验构图，或者新建一份用于开发的作品。用 `--project /路径/project.parchment` 直接打开作品。用 `--play --project /路径/project.parchment` 从玩家入口启动。使用 `--settings-dir` 可以隔离编辑器窗口配置和恢复草稿。
+
+## Windows 与 Mac 协作
+
+仓库拥有者先邀请协作者。Windows 开发者从 `main` 拉取源码，在自己的分支上修改、验证并提交 Pull Request。仓库拥有者合并后，Mac 再拉取 `main` 验收。
+
+### 邀请协作者
+
+1. 向对方要 GitHub 用户名。在 Parchment 仓库打开 **Settings**，在左侧 **Access** 下选择 **Collaborators**。
+2. 点击 **Add people**，搜索该用户名，选中正确账号并发出邀请。
+3. 对方用接受邀请的账号登录 GitHub，打开仓库首页确认可以访问。接受邀请后，可以克隆仓库并推送自己的开发分支。[GitHub 协作者邀请说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)
+
+### 在 Windows 运行源码
+
+准备 Git 和 Python 3.12，然后打开 PowerShell。私有仓库需要先让本机 Git 使用已获授权的 GitHub 账号。如果使用 GitHub CLI，可以运行以下两条命令完成登录与 Git 凭据配置。[GitHub CLI 登录说明](https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli)
+
+```powershell
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git --hostname github.com
+```
+
+克隆仓库并安装 Python 依赖。
+
+```powershell
+git clone https://github.com/tuitui0415/parchment.git
+cd parchment
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r desktop/requirements.txt
+```
+
+在源码仓库根目录创建 `engine` 文件夹，从解压好的 Windows 便携版复制 `engine\Godot.exe` 到源码仓库的同名位置。然后在仓库根目录启动编辑器，从「文件 → 打开四面舞台示例」检查预览。[Windows 便携版下载](https://github.com/tuitui0415/parchment/releases)
+
+```powershell
+.\.venv\Scripts\python.exe desktop/run_parchment.py
+```
+
+### 提交 Windows 上的改动
+
+开始修改前，从最新的 `main` 创建工作分支。
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c fix/windows-preview
+```
+
+修改后重启源码编辑器，按实际操作检查问题是否解决。可以用 `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` 运行回归测试。首次提交时，若 Git 提示缺少身份，用 `git config user.name "你的名字"` 和 `git config user.email "你的提交邮箱"` 为当前仓库配置提交身份。以下以修改 `preview.py` 为例，暂存时替换为本次实际改动的文件。
+
+```powershell
+git status --short
+git add -- desktop/parchment/preview.py
+git diff --cached
+git commit -m "Fix Windows preview"
+git push -u origin fix/windows-preview
+```
+
+在 GitHub 创建 Pull Request，目标分支选 `main`，来源选你的工作分支。说明改了什么、从哪里进入验证、Windows 上检查了哪些步骤。仓库拥有者审阅后合并。
+
+### 在 Mac 同步并验收
+
+Pull Request 合并后，在 Mac 的本地 Parchment 源码仓库目录运行以下命令。若有正在编辑的文件，先把自己的改动保存在工作分支。若 Git 提示登录，也可用上文的 GitHub CLI 命令完成认证。
+
+```sh
+git switch main
+git pull --ff-only origin main
+```
+
+首次从这个目录运行时，用 `python3.12 -m venv .venv` 建立环境。首次安装或依赖文件更新时运行下面的安装命令。之后从更新后的源码启动。
+
+```sh
+.venv/bin/python -m pip install -r desktop/requirements.txt
+.venv/bin/python desktop/run_parchment.py
+```
+
+从源码验收通过后，可重新打包并替换「应用程序」中的 `parchment.app`。[Mac 打包步骤](#构建-macos-应用)
+
+编辑器源码通过这套 Git 流程协作。作品里的剧情、图片、配音和演出脚本按完整作品目录交接，让对方打开其中的 `project.parchment`。
 
 ## 目录结构
 
