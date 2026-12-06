@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.rpyc
+.venv*/
+.env
+.env.*
+build/
+builds/
+dist/
+projects/
+saves/
+exports/
+*.bak

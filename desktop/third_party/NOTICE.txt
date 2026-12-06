@@ -1,0 +1,19 @@
+Parchment desktop uses dynamically linked PySide6/Qt 6.11.3 (LGPLv3),
+FFmpeg 7.1.5 (LGPLv2.1+), CPython 3.12 (PSF license), and Godot 4.7 (MIT).
+Fonts retain their own licenses in game/assets/parchment and game/hermann_studio.
+
+Corresponding upstream source and build instructions:
+https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.11.3
+https://code.qt.io/cgit/qt/qt5.git/tag/?h=v6.11.3
+https://github.com/FFmpeg/FFmpeg/tree/n7.1.5
+https://github.com/python/cpython/tree/3.12
+https://github.com/godotengine/godot/tree/4.7-stable
+
+Qt/PySide6 libraries in Contents/Frameworks may be replaced with compatible
+builds, including modified builds. This application imposes no restriction
+on reverse engineering those libraries for debugging modifications.
+After replacement, locally ad-hoc sign the modified application:
+codesign --force --deep --sign - /path/to/parchment.app
+
+The source distribution includes desktop/requirements.txt and
+desktop/build_native_macos.py for rebuilding the complete application.
